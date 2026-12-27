@@ -18,6 +18,9 @@ const APPLET_TARGETS = {
   baby: 'SB Radio',
 };
 
+// Plugins without badges (archived repos)
+const SKIP_PLUGINS = ['DarkDefaultSkin'];
+
 export function allBadges() {
   const parser = new XMLParser({
     ignoreAttributes: false,
@@ -37,6 +40,7 @@ export function allBadges() {
   };
 
   for (const p of plugins) {
+    if (SKIP_PLUGINS.includes(p.name)) continue;
     add(`${p.name}/release`, 'Latest Release', p.version, 'blue');
     add(`${p.name}/min-lms`, 'Min. LMS Version Required', p.minTarget, 'darkgreen');
   }
