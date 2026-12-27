@@ -1,0 +1,23 @@
+name: Compare badges with shields.io
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  compare:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+
+      - run: npm install --no-save --no-package-lock badge-maker@6 fast-xml-parser@5
+
+      - run: node .github/badges/generate.mjs
+
+      - run: node .github/badges/compare.mjs
