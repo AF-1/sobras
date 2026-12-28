@@ -27,7 +27,8 @@ export function allBadges() {
     attributeNamePrefix: '',
     isArray: (name) => name === 'plugin' || name === 'applet',
   });
-  const root = parser.parse(readFileSync(XML_FILE, 'utf8'), true) // true: reject invalid XML?.extensions;
+  // The second argument makes the parser reject invalid XML
+  const root = parser.parse(readFileSync(XML_FILE, 'utf8'), true)?.extensions;
   const plugins = root?.plugins?.plugin;
   const applets = root?.applets?.applet ?? [];
   // Abort on a broken XML file so that the existing badges are kept
