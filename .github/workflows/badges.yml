@@ -1,3 +1,10 @@
+# Generates the README badges (see .github/badges/badges.mjs).
+#
+# Start manually:     gh workflow run badges.yml -R AF-1/sobras
+# List recent runs:   gh run list -R AF-1/sobras --workflow=badges.yml --limit 5
+# Show failure log:   gh run view <ID> --log-failed -R AF-1/sobras
+# In the browser:  https://github.com/AF-1/sobras/actions/workflows/badges.yml
+
 name: Generate badges
 
 on:
@@ -7,8 +14,6 @@ on:
       - 'repos/lms/public.xml'
       - '.github/badges/**'
       - '.github/workflows/badges.yml'
-  schedule:
-    - cron: '23 */3 * * *' # every 3 hours (UTC)
   workflow_dispatch:
 
 permissions:
